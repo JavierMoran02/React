@@ -1,0 +1,114 @@
+/* src/css/Navbar.css */
+
+/* Estilos del navbar */
+nav {
+  background-color: #2563eb;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor principal */
+.nav-container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo/Título */
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Botón móvil */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.75rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.nav-toggle:focus {
+  outline: none;
+}
+
+/* Lista de navegación */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  margin: 0;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: white;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.nav-menu a:hover {
+  background-color: transparent;
+  opacity: 0.9;
+}
+
+/* Estilos móviles */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-color: #2563eb;
+    flex-direction: column;
+    gap: 0;
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+  }
+
+  /* Menu cerrado */
+  .nav-menu.closed {
+    top: -400px;
+    opacity: 0;
+  }
+
+  /* Menu abierto */
+  .nav-menu.open {
+    top: 3.5rem;
+    opacity: 1;
+  }
+
+  .nav-menu a {
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
+  .nav-menu a:hover {
+    background-color: #1d4ed8;
+  }
+}
+
+/* Estilos para desktop */
+@media (min-width: 769px) {
+  .nav-menu {
+    position: static !important;
+    opacity: 1 !important;
+  }
+}
